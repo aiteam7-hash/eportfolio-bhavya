@@ -1,5 +1,6 @@
 // Interactive ink-in-water hero: a small Stable Fluids solver (Stam 1999) on WebGPU via vgpu.
-import { clock, init, effect, frameLoop, pingPong, sampler, surface, target } from "vgpu";
+import { effect, frameLoop, pingPong, sampler, surface, target } from "vgpu";
+import { getGpu } from "./gfx/index.js";
 import curlShader from "./fluid/curl.wgsl";
 import vorticityShader from "./fluid/vorticity.wgsl";
 import splatShader from "./fluid/splat.wgsl";
@@ -18,7 +19,7 @@ const MAX_STEPS = 4;
 const FMT = { format: "rgba16float" };
 
 export async function startFluid(hero, canvas) {
-  const gpu = await init();
+  const gpu = await getGpu();
   const screen = surface(gpu, canvas, { dpr: [1, 1.5] });
   const samp = sampler(gpu, { minFilter: "linear", magFilter: "linear" });
   const aspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -77,7 +78,7 @@ export async function startFluid(hero, canvas) {
   });
   hero.addEventListener("pointerleave", () => { pointer.seen = false; });
 
-  const time = clock(gpu);
+  let last = performance.now();
   let simTime = 0;
   let owed = 0;
   let bloomUntil = 1.4;
@@ -158,7 +159,9 @@ export async function startFluid(hero, canvas) {
 
   // Fixed time step with catch-up, so the ink behaves the same at 30, 60 or 120 Hz.
   const step = (f) => {
-    owed = Math.min(owed + (time.deltaTime || DT), MAX_STEPS * DT);
+    const now = performance.now();
+    owed = Math.min(owed + (now - last) / 1000, MAX_STEPS * DT); // own clock: several loops share this gpu
+    last = now;
     const steps = Math.max(1, Math.floor(owed / DT));
     owed -= steps * DT;
     addSplats(f, steps);
@@ -172,7 +175,7 @@ export async function startFluid(hero, canvas) {
   // Only simulate while the hero is on screen.
   let loop = null;
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !loop) loop = frameLoop(gpu, step);
+    if (entry.isIntersecting && !loop) { last = performance.now(); loop = frameLoop(gpu, step); }
     else if (!entry.isIntersecting && loop) { loop.stop(); loop = null; }
   }).observe(hero);
 }
