@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhavya — ePortfolio</title>
+  <meta name="description" content="Professional ePortfolio of Bhavya, a Griffith University student: about me, experience, education and LinkedIn." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <!--
+    HOW TO EDIT
+    Every <span class="fill">…</span> is a slot for your own facts. Replace the text
+    and delete the span tags once it is yours. Photos live in /public/images.
+  -->
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="#top">ePortfolio <span aria-hidden="true">/</span> Bhavya</a>
+    <nav aria-label="Sections">
+      <a href="#about">About me</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="name">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hero-text wrap">
+        <h1 id="name">Bhavya</h1>
+        <p class="degree"><span class="fill">Bachelor of Your Degree</span>, Griffith University</p>
+      </div>
+    </section>
+
+    <!-- ABOUT ME — keep it near 200 words -->
+    <section id="about" class="wrap about">
+      <figure class="portrait">
+        <!-- Replace with a recent head-and-shoulders photo: plain background, good light, a small smile. -->
+        <img src="./images/headshot.jpg" alt="Portrait of Bhavya" width="800" height="1000" />
+      </figure>
+      <div class="prose">
+        <h2>A brief introduction</h2>
+        <p>
+          I'm Bhavya, a <span class="fill">Bachelor of Your Degree</span> student at Griffith University.
+          My interest in this field began when <span class="fill">the moment it started: a class, a job, a person or a problem you noticed</span>,
+          and I've been building toward a career in it since.
+        </p>
+        <p>
+          I'm motivated by work that turns ideas into outcomes people can feel. I value integrity, curiosity and
+          showing up reliably for the people around me. Working as a <span class="fill">part-time role</span> taught me
+          to stay calm and clear with customers under pressure, and volunteering with
+          <span class="fill">organisation</span> showed me how much consistent, small effort matters to a community.
+        </p>
+        <p>
+          I'm proudest of <span class="fill">an achievement: a project, a result, or a challenge you overcame</span>,
+          which strengthened my <span class="fill">skill</span> and <span class="fill">skill</span>. At Griffith
+          I'm developing my communication, teamwork and critical thinking through group projects and industry-linked courses.
+        </p>
+        <p>
+          Next, I'm looking for internships and volunteer roles in <span class="fill">industry or field</span> where I can
+          learn from experienced professionals. Ultimately, I want to <span class="fill">your aspirational career goal</span>.
+        </p>
+        <a class="button" href="#connect">Connect with me</a>
+      </div>
+    </section>
+
+    <section class="values" aria-labelledby="values-h">
+      <div class="wrap">
+        <h2 id="values-h">My core values</h2>
+        <div class="values-grid">
+          <div>
+            <h3>Act with integrity</h3>
+            <p>I keep my word, own my mistakes and treat confidential information with care.</p>
+          </div>
+          <div>
+            <h3>Stay curious</h3>
+            <p>I ask the next question, seek feedback early and treat every role as a chance to learn.</p>
+          </div>
+          <div>
+            <h3>Give back</h3>
+            <p>I look for ways my skills can make a practical difference in my community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE — paid, unpaid, volunteer, sporting, cultural, leadership -->
+    <section id="experience" class="wrap block" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when"><span class="fill">2024 – present</span></p>
+          <div>
+            <h3><span class="fill">Customer Service Team Member</span></h3>
+            <p class="where"><span class="fill">Employer name</span>, Part-time</p>
+            <ul>
+              <li>Serve <span class="fill">100+</span> customers a shift in a fast-paced store, handling sales, returns and complaints.</li>
+              <li>Trained <span class="fill">three</span> new team members on point-of-sale and service standards.</li>
+              <li>Trusted with opening and closing procedures, including cash reconciliation.</li>
+            </ul>
+            <p class="skills">Communication, Resilience under pressure, Accountability</p>
+          </div>
+        </li>
+        <li>
+          <p class="when"><span class="fill">2023</span></p>
+          <div>
+            <h3><span class="fill">Volunteer Event Coordinator</span></h3>
+            <p class="where"><span class="fill">Community organisation</span>, Volunteer</p>
+            <ul>
+              <li>Planned and ran a <span class="fill">fundraising event</span> that raised <span class="fill">$amount</span>.</li>
+              <li>Coordinated a roster of <span class="fill">12</span> volunteers and briefed them on the day.</li>
+              <li>Worked with local businesses to secure donations and prizes.</li>
+            </ul>
+            <p class="skills">Planning, Leadership, Community engagement</p>
+          </div>
+        </li>
+        <li>
+          <p class="when"><span class="fill">2021 – 2023</span></p>
+          <div>
+            <h3><span class="fill">Team Captain</span></h3>
+            <p class="where"><span class="fill">Sports club or school team</span>, Leadership</p>
+            <ul>
+              <li>Led training warm-ups and set goals for a squad of <span class="fill">15</span> players.</li>
+              <li>Acted as the link between players, coaches and parents.</li>
+            </ul>
+            <p class="skills">Teamwork, Motivating others, Conflict resolution</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- EDUCATION — Griffith first, then at least one other institution -->
+    <section id="education" class="wrap block" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <div class="edu">
+        <article>
+          <p class="when"><span class="fill">2026</span> – <span class="fill">2028</span> (expected)</p>
+          <h3>Griffith University</h3>
+          <p class="where"><span class="fill">Bachelor of Your Degree</span></p>
+          <p>
+            My degree is shaping me into a graduate who is knowledgeable and skilled with critical judgement,
+            and an effective communicator and collaborator. In <span class="fill">course code and name</span> I learned to
+            <span class="fill">key learning outcome</span>; in <span class="fill">course code and name</span> I
+            <span class="fill">project or result</span>.
+          </p>
+          <p class="skills">Critical thinking, Research and analysis, Collaboration, Professional communication</p>
+        </article>
+        <article>
+          <p class="when"><span class="fill">2020</span> – <span class="fill">2025</span></p>
+          <h3><span class="fill">Secondary school name</span></h3>
+          <p class="where">Queensland Certificate of Education (QCE)</p>
+          <p>
+            Completed senior studies in <span class="fill">subjects</span>, where I built strong foundations in
+            <span class="fill">skill</span> and <span class="fill">skill</span>.
+            <span class="fill">Awards, leadership roles or major projects.</span>
+          </p>
+          <p class="skills">Self-management, Written communication, Initiative</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="connect" class="connect" aria-labelledby="connect-h">
+      <div class="wrap">
+        <h2 id="connect-h">Let's connect on LinkedIn</h2>
+        <p>
+          My LinkedIn profile follows the same story you've read here, with my latest projects, recommendations and
+          the courses I'm completing at Griffith. I'd love to hear from professionals and fellow students in
+          <span class="fill">your field</span>, so please visit my profile and send a connection request.
+        </p>
+        <!-- Replace the href with your own profile URL -->
+        <a class="button light" href="https://www.linkedin.com/" target="_blank" rel="noopener">Visit my LinkedIn profile</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© <span data-year></span> Bhavya. Built for the Griffith University ePortfolio.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
